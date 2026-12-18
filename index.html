@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Курсовой проект. Учёт личных финансов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>Учёт личных финансов</h1>
+      <p class="subtitle">Контроль доходов и расходов с конвертацией валют</p>
+    </header>
+
+    <!-- Область сообщений об ошибках или успехе -->
+    <div id="message" class="message" role="alert"></div>
+
+    <!-- Блок баланса -->
+    <section class="card balance-card">
+      <div class="balance-label">Текущий баланс:</div>
+      <div class="balance-value"><span id="total-balance">0.00</span> ₽</div>
+      <div class="rate-info" id="rate-info">Загрузка курсов валют...</div>
+    </section>
+
+    <!-- Форма добавления сделанных операций-->
+    <section class="card form-card">
+      <h2 class="card-title">Новая операция</h2>
+      <form id="transaction-form">
+        <!-- Первая строка: Тип операции + Описание -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="type-select">Тип операции</label>
+            <select id="type-select" class="form-input">
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="desc-input">Описание</label>
+            <input type="text" id="desc-input" class="form-input" placeholder="Например: Покупка растения или зарплата" required>
+          </div>
+        </div>
+        
+        <!-- Вторая строка: Сумма + Валюта -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="amount-input">Сумма</label>
+            <input type="number" id="amount-input" class="form-input" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label for="currency-select">Валюта</label>
+            <select id="currency-select" class="form-input">
+              <option value="RUB">RUB (Российский рубль)</option>
+              <option value="USD">USD (Доллар США)</option>
+              <option value="EUR">EUR (Евро)</option>
+            </select>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Добавить операцию</button>
+      </form>
+    </section>
+
+    <!-- Список и фильтр -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h2 class="card-title">История операций</h2>
+        <span class="counter" id="tx-counter">0</span>
+      </div>
+      
+      <!-- Панель фильтрации, поиска и сортировки -->
+      <div class="filter-panel">
+        <select id="type-filter" class="form-input filter-select">
+          <option value="all">Все операции</option>
+          <option value="income">Только доходы</option>
+          <option value="expense">Только расходы</option>
+        </select>
+        <select id="sort-select" class="form-input filter-select">
+          <option value="none">Без сортировки</option>
+          <option value="date-desc">Сначала новые</option>
+          <option value="date-asc">Сначала старые</option>
+          <option value="amount-desc">По сумме ↓</option>
+          <option value="amount-asc">По сумме ↑</option>
+          <option value="desc-asc">По описанию А–Я</option>
+          <option value="desc-desc">По описанию Я–А</option>
+        </select>
+        <input type="text" id="search-input" class="form-input" placeholder="Поиск по описанию...">
+      </div>
+
+      <div id="transactions-list" class="transactions-list"></div>
+      <div id="empty-placeholder" class="empty-state">Операции отсутствуют</div>
+    </section>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
